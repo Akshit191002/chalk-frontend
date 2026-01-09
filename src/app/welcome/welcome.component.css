@@ -1,0 +1,23 @@
+.welcome-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #f2f6ff;
+}
+
+h1 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.logout-btn {
+  padding: 10px 20px;
+  background: #f5a623;
+  border: none;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}

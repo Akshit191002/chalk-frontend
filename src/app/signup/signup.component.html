@@ -1,0 +1,44 @@
+<div class="login-wrapper">
+  <div class="login-card">
+
+    <h2 class="title">SIGN UP</h2>
+
+    <input
+      type="email"
+      placeholder="Email / Username"
+      [(ngModel)]="username"
+      class="input-field"
+    />
+
+    <div class="password-wrapper">
+      <input
+        [type]="showPassword ? 'text' : 'password'"
+        placeholder="Password"
+        [(ngModel)]="password"
+        class="input-field"
+      />
+
+      <span class="eye-icon" (click)="togglePassword()">
+        {{ showPassword ? '🙈' : '👁️' }}
+      </span>
+    </div>
+
+    <button class="login-btn" (click)="signup()">
+      CREATE ACCOUNT
+    </button>
+
+    <p *ngIf="errorMessage" class="error">
+      {{ errorMessage }}
+    </p>
+
+    <p *ngIf="successMessage" class="success">
+      {{ successMessage }}
+    </p>
+
+    <p class="signup-text">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+
+  </div>
+</div>

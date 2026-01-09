@@ -1,0 +1,67 @@
+<div class="login-wrapper">
+  <div class="login-card">
+
+    <h2 class="title">LOGIN</h2>
+
+    <input
+      type="email"
+      placeholder="Email / Username"
+      [(ngModel)]="username"
+      class="input-field"
+    />
+
+    <div class="password-wrapper">
+  <input
+    [type]="showPassword ? 'text' : 'password'"
+    placeholder="Password"
+    [(ngModel)]="password"
+    class="input-field"
+  />
+
+  <span class="eye-icon" (click)="togglePassword()">
+    {{ showPassword ? '🙈' : '👁️' }}
+  </span>
+</div>
+
+    <div class="options">
+      <label>
+        <input type="checkbox" [(ngModel)]="rememberMe" />
+        Remember me
+      </label>
+      <a class="forgot">Forgot Password?</a>
+    </div>
+
+    <button class="login-btn" (click)="login()">LOGIN</button>
+
+    <!-- ERROR -->
+    <p *ngIf="errorMessage" class="error">
+      {{ errorMessage }}
+    </p>
+
+    <!-- SUCCESS -->
+    <p *ngIf="successMessage" class="success">
+      {{ successMessage }}
+    </p>
+
+    <div class="divider">
+      <span>Or log in with</span>
+    </div>
+
+    <div class="social-icons">
+      <img src="https://cdn-icons-png.flaticon.com/512/281/281764.png" />
+      <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" />
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" />
+    </div>
+
+    <!-- <div class="social-icons">
+      <img src="https://cdn-icons-png.flaticon.com/512/281/281764.png" (click)="loginWithFacebook()" />
+      <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" (click)="loginWithGoogle()" />
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" (click)="loginWithLinkedIn()" />
+    </div> -->
+    <p class="signup-text">
+      Don’t have an account?
+      <a routerLink="/signup">Sign up</a>
+    </p>
+
+  </div>
+</div>
